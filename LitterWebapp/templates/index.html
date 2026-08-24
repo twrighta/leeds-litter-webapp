@@ -1,0 +1,563 @@
+{% extends "layout.html" %}
+
+{% block title %}Map - Leeds Litter{% endblock %}
+
+{% block content %}
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v2.0.3/maptiler-sdk.umd.js"></script>
+<script src="https://cdn.maptiler.com/leaflet-maptilersdk/v2.0.0/leaflet-maptilersdk.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.1/maptiler-sdk.umd.min.js"></script>
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v4.0.1/maptiler-sdk.css" rel="stylesheet" />
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<style>
+    :root {
+        --leeds-blue: #005587;
+        --leeds-dark: #1e293b;
+        --leeds-muted: #64748b;
+        --border-radius: 12px; /* Increased slightly for a modern, softer design feel */
+        --smooth-bounce: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Entry Fade-In Animation Sequence for Workspace Panels */
+    @keyframes panelFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Constrains content inside the base layout's <main> tag to exactly fit the remaining screen */
+    .landing-wrapper {
+        display: flex;
+        flex-direction: column;
+        height: 58vh; /* Binds height within layout.html's 70vh main allocation */
+        overflow: hidden;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .landing-header {
+        margin-bottom: 16px;
+        flex-shrink: 0;
+        animation: panelFadeIn 0.4s var(--smooth-bounce) both;
+    }
+
+        .landing-header h2 {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--leeds-dark);
+            letter-spacing: -0.03em;
+        }
+
+    /* Side-by-Side Horizontal Workspace split */
+    .split-workspace {
+        display: flex;
+        gap: 24px;
+        flex: 1;
+        min-height: 0; /* Important browser fix for inner scrolling */
+    }
+
+    /* Left Pane: Customizable Text Box */
+    .blurb-sidebar {
+        flex: 1; /* Takes up 40% spacing dynamically */
+        max-width: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #ffffff; /* Modern clean pure white face layout card */
+        padding: 24px;
+        border-radius: var(--border-radius);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+        overflow-y: auto; /* Scrollbar appears here if you add a lot of text */
+        /* Modern micro-interaction hover states and entry animations */
+        animation: panelFadeIn 0.5s var(--smooth-bounce) 0.05s both;
+        transition: transform 0.3s var(--smooth-bounce), box-shadow 0.3s var(--smooth-bounce), border-color 0.3s var(--smooth-bounce);
+    }
+
+        .blurb-sidebar:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+    .blurb-section h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.15rem;
+        color: var(--leeds-blue);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .blurb-section p {
+        margin: 0 0 16px 0;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: #475569;
+    }
+
+        .blurb-section p:last-child {
+            margin-bottom: 0;
+        }
+
+    /* Right Pane: Interactive Map Canvas Frame */
+    .map-container-frame {
+        flex: 2; /* Takes up remaining 60% width */
+        position: relative;
+        height: 100%;
+        border-radius: var(--border-radius);
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        /* Modern micro-interaction hover states and entry animations */
+        animation: panelFadeIn 0.5s var(--smooth-bounce) 0.1s both;
+        transition: transform 0.3s var(--smooth-bounce), box-shadow 0.3s var(--smooth-bounce), border-color 0.3s var(--smooth-bounce);
+    }
+
+        .map-container-frame:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+    #map {
+        height: 100% !important;
+        width: 100% !important;
+        background-color: #cbd5e1;
+    }
+
+    /* Modern Minimalist Upgrades for Leaflet Controls/Overlays */
+    .leaflet-control-custom button,
+    .leaflet-control-custom select {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        color: var(--leeds-dark) !important;
+        padding: 8px 14px !important; /* Slightly larger padding for modern target click sizes */
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important; /* Matches overall card layout softening rules */
+        cursor: pointer !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.04) !important;
+        transition: all 0.2s var(--smooth-bounce) !important;
+    }
+
+        /* Dynamic Button Hover Interactions on Map Overlay */
+        .leaflet-control-custom button:hover {
+            background-color: var(--leeds-blue) !important;
+            color: #ffffff !important;
+            border-color: var(--leeds-blue) !important;
+            transform: scale(1.03);
+            box-shadow: 0 4px 8px rgba(0, 85, 135, 0.15) !important;
+        }
+
+        .leaflet-control-custom button:active {
+            transform: scale(0.97);
+        }
+
+    /* Dynamic Dropdown Select Interactions on Map Overlay */
+    .leaflet-control-custom select {
+        padding-right: 28px !important;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+        background-repeat: no-repeat !important;
+        background-position: right 10px center !important;
+        background-size: 12px !important;
+    }
+
+        .leaflet-control-custom select:hover {
+            border-color: #cbd5e1 !important;
+            background-color: #f8fafc !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05) !important;
+        }
+
+    .leaflet-control-custom.map-legend {
+        background: rgba(255, 255, 255, 0.92) !important;
+        backdrop-filter: blur(8px); /* Sleek modern frosted glass backdrop effect */
+        padding: 14px !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(226, 232, 242, 0.8) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        animation: panelFadeIn 0.6s var(--smooth-bounce) 0.2s both;
+    }
+
+        .leaflet-control-custom.map-legend h4 {
+            margin: 0 0 8px 0 !important;
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+            color: var(--leeds-dark) !important;
+            text-uppercase: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.75rem;
+        color: #475569;
+        font-weight: 500;
+    }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .legend-color-swatch {
+        width: 12px !important;
+        height: 12px !important;
+        border-radius: 4px !important; /* Slightly rounded color indicators */
+        margin-right: 8px !important;
+        display: inline-block !important;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+    }
+</style>
+
+<div class="landing-wrapper">
+    <div class="landing-header">
+        <h2>Litter Map</h2>
+    </div>
+
+    <div class="split-workspace">
+
+        <div class="blurb-sidebar">
+            <div class="blurb-section">
+                <h3>About the Project</h3>
+                <p>
+                    The Leeds Litter Project tracking application allows public volunteers, councils, and researchers to actively map litter density hot spots across Leeds.
+                </p>
+                <p>
+                    Use the interactive control buttons on the map canvas to change topologies, toggle public disposal bins, or convert observation points into an active heat density map.
+                </p>
+            </div>
+
+            <div class="blurb-section" style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: auto;">
+                <h3>About Me</h3>
+                <p style="font-size: 0.85rem; color: var(--leeds-muted); margin-bottom: 0;">
+                    Developed by Tom Wright-Anderson. Engineered utilizing Python FastAPI, Dash/Plotly, and Leaflet to depict litter density across Leeds.
+                </p>
+            </div>
+        </div>
+        <div class="map-container-frame">
+            <div id="map"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Map Engine Core Setup
+    var map = L.map('map', { maxZoom: 19 }).setView([53.81476241091867, -1.5617756573436887], 15);
+    const maptilerKey = "lX92hzM7PWh9JjfbyBkT";
+
+    const markers = L.markerClusterGroup();
+    const unclusteredMarkers = L.layerGroup();
+
+    let heatData = [];
+    let heatLayer = null;
+
+    // Retrieve Litter Locations Async Stream
+    fetch('map-data')
+        .then(response => response.json())
+        .then(data => {
+            data.forEach(litter => {
+                allLitterData = data;
+                if (litter.Y && litter.X) {
+                    markers.addLayer(L.marker([litter.Y, litter.X])
+                        .bindPopup(`
+                            <div style="padding: 2px;">
+                                <strong style="color: var(--leeds-blue); font-size: 0.95rem;">${litter.category}</strong><br>
+                                <span style="color: var(--leeds-muted);">Quantity:</span> <strong>${litter.quantity}</strong><br>
+                                <span style="color: var(--leeds-muted);">Description:</span> ${litter.description || 'N/A'}<br>
+                                <hr style="margin: 6px 0; border:0; border-top:1px solid #eee;">
+                                <span style="font-size: 0.75rem; color: var(--leeds-muted);">${new Date(litter.report_date).toLocaleString()}</span>
+                            </div>
+                        `));
+
+                    unclusteredMarkers.addLayer(L.marker([litter.Y, litter.X])
+                        .bindPopup(`
+                            <div style="padding: 2px;">
+                                <strong style="color: var(--leeds-blue); font-size: 0.95rem;">${litter.category}</strong><br>
+                                <span style="color: var(--leeds-muted);">Quantity:</span> <strong>${litter.quantity}</strong><br>
+                                <span style="color: var(--leeds-muted);">Description:</span> ${litter.description || 'N/A'}<br>
+                                <hr style="margin: 6px 0; border:0; border-top:1px solid #eee;">
+                                <span style="font-size: 0.75rem; color: var(--leeds-muted);">${new Date(litter.report_date).toLocaleString()}</span>
+                            </div>
+                        `));
+
+                    heatData.push([litter.Y, litter.X]);
+                }
+            });
+            map.addLayer(markers);
+        })
+        .catch(error => console.error('Error fetching litter data:', error));
+</script>
+
+<script>
+    /* Submission Response URL Banner Verification */
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('submitted') === 'true') {
+        alert('Litter report submitted successfully!');
+        setTimeout(() => {
+            urlParams.delete('submitted');
+            const newUrl = `${window.location.pathname}`;
+            window.history.replaceState({}, '', newUrl);
+        }, 3000);
+    }
+</script>
+
+<script>
+    /* Control Button: Clustering Mode Toggle */
+    const toggleClusterBtn = L.control({ position: 'topright' });
+    toggleClusterBtn.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+        div.innerHTML = '<button id="toggleClusterBtn">Toggle Clustering</button>';
+        return div;
+    };
+    toggleClusterBtn.addTo(map);
+
+    document.getElementById('toggleClusterBtn').addEventListener('click', () => {
+        if (map.hasLayer(markers)) {
+            map.removeLayer(markers);
+            map.addLayer(unclusteredMarkers);
+        } else {
+            map.removeLayer(unclusteredMarkers);
+            map.addLayer(markers);
+        }
+    });
+</script>
+
+<script>
+    /* Control Button: Spatial Heatmap Toggle */
+    const toggleHeatmapBtn = L.control({ position: 'topright' });
+    toggleHeatmapBtn.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+        div.innerHTML = '<button id="toggleHeatmapBtn">Toggle Heatmap</button>';
+        return div;
+    };
+    toggleHeatmapBtn.addTo(map);
+
+    document.getElementById('toggleHeatmapBtn').addEventListener('click', () => {
+        if (map.hasLayer(markers)) {
+            map.removeLayer(markers);
+            if (!heatLayer) {
+                heatLayer = L.heatLayer(heatData, {
+                    radius: 25,
+                    blur: 15,
+                    maxZoom: 19
+                });
+            }
+            map.addLayer(heatLayer);
+        } else {
+            if (heatLayer) map.removeLayer(heatLayer);
+            map.addLayer(markers);
+        }
+    });
+</script>
+
+<script>
+    /* Control Button: Base Topology Map Style Cycle Rotation */
+    const changeBaseMapBtn = L.control({ position: 'topright' });
+    changeBaseMapBtn.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+        div.innerHTML = '<button id="changeBaseMapBtn">Change Base Map</button>';
+        return div;
+    };
+    changeBaseMapBtn.addTo(map);
+
+    const baseMaps = {
+        "Light": L.maptilerLayer({ apiKey: maptilerKey, style: L.MaptilerStyle.DATAVIZ.LIGHT }),
+        "Dark": L.maptilerLayer({ apiKey: maptilerKey, style: L.MaptilerStyle.DATAVIZ.DARK }),
+        "Satellite": L.maptilerLayer({ apiKey: maptilerKey, style: L.MaptilerStyle.SATELLITE }),
+        "Terrain": L.maptilerLayer({ apiKey: maptilerKey, style: L.MaptilerStyle.TERRAIN })
+    };
+
+    const baseMapsArray = Object.values(baseMaps);
+    baseMapsArray[0].addTo(map);
+
+    document.getElementById('changeBaseMapBtn').addEventListener('click', () => {
+        const currentBaseLayer = baseMapsArray.find(layer => map.hasLayer(layer));
+        if (currentBaseLayer) {
+            const currentIndex = baseMapsArray.indexOf(currentBaseLayer);
+            const nextIndex = (currentIndex + 1) % baseMapsArray.length;
+            const nextBaseLayer = baseMapsArray[nextIndex];
+            const removeBaseMapPromise = new Promise((resolve) => {
+                map.removeLayer(currentBaseLayer);
+                resolve();
+            });
+            removeBaseMapPromise.then(() => {
+                map.addLayer(nextBaseLayer);
+            });
+        }
+    });
+</script>
+
+<script>
+    /* Filter Module Control: Dynamic Category Query Filter Dropdown */
+    const filterCategoryControl = L.control({ position: 'bottomright' });
+    filterCategoryControl.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+        div.innerHTML = `
+            <select id="categoryFilter">
+                <option value="ALL">All Categories</option>
+                <option value="Aerosol">Aerosol</option>
+                <option value="Bottle (Glass)">Bottle (Glass)</option>
+                <option value="Bottle (Plastic)">Bottle (Plastic)</option>
+                <option value="Bottle Cap">Bottle Cap</option>
+                <option value="Broken Ceramic">Broken Ceramic</option>
+                <option value="Cable Tie">Cable Tie</option>
+                <option value="Can">Can</option>
+                <option value="Cardboard">Cardboard</option>
+                <option value="Chewing Gum">Chewing Gum</option>
+                <option value="Cigarette Butt">Cigarette Butt</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Construction Debris">Construction Debris</option>
+                <option value="Cup (Paper)">Cup (Paper)</option>
+                <option value="Cup (Plastic)">Cup (Plastic)</option>
+                <option value="Cutlery">Cutlery</option>
+                <option value="Dog Waste Bag">Dog Waste Bag</option>
+                <option value="Face Mask">Face Mask</option>
+                <option value="Fishing Line">Fishing Line</option>
+                <option value="Flyer">Flyer</option>
+                <option value="Fly Tipping (Household)">Fly Tipping (Household)</option>
+                <option value="Fly Tipping (White Goods)">Fly Tipping (White Goods)</option>
+                <option value="Fly Tipping (Construction)">Fly Tipping (Construction)</option>
+                <option value="Fly Tipping (Furniture)">Fly Tipping (Furniture)</option>
+                <option value="Fly Tipping (Mixed/Other)">Fly Tipping (Mixed/Other)</option>
+                <option value="Foil">Foil</option>
+                <option value="Food Wrapper">Food Wrapper</option>
+                <option value="Glass Shard">Glass Shard</option>
+                <option value="Napkin">Napkin</option>
+                <option value="Newspaper">Newspaper</option>
+                <option value="Plastic Bag">Plastic Bag</option>
+                <option value="Polystyrene Piece">Polystyrene Piece</option>
+                <option value="Rope">Rope</option>
+                <option value="Rubber Band">Rubber Band</option>
+                <option value="Sanitary Product">Sanitary Product</option>
+                <option value="Straw">Straw</option>
+                <option value="Takeaway Container (Foam)">Takeaway Container (Foam)</option>
+                <option value="Takeaway Container (Plastic)">Takeaway Container (Plastic)</option>
+                <option value="Tyre">Tyre</option>
+                <option value="Vape">Vape</option>
+                <option value="Wet Wipe">Wet Wipe</option>
+            </select>
+        `;
+        return div;
+    };
+    filterCategoryControl.addTo(map);
+
+    document.addEventListener('change', (e) => {
+        if (e.target && e.target.id === 'categoryFilter') {
+            const selectedCategory = e.target.value;
+            markers.clearLayers();
+
+            const filteredData = (selectedCategory === "ALL")
+                ? allLitterData
+                : allLitterData.filter(litter => litter.category === selectedCategory);
+
+            filteredData.forEach(litter => {
+                if (litter.Y && litter.X) {
+                    const m = L.marker([litter.Y, litter.X])
+                        .bindPopup(`
+                            <div style="padding: 2px;">
+                                <strong style="color: var(--leeds-blue); font-size: 0.95rem;">${litter.category}</strong><br>
+                                <span style="color: var(--leeds-muted);">Quantity:</span> <strong>${litter.quantity}</strong><br>
+                                <hr style="margin: 6px 0; border:0; border-top:1px solid #eee;">
+                                <span style="font-size: 0.75rem; color: var(--leeds-muted);">${new Date(litter.report_date).toLocaleString()}</span>
+                            </div>
+                        `);
+                    markers.addLayer(m);
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+    /* Control Button: Cache-Optimized Disposal Bins Layer Toggle */
+    const toggleBinsBtn = L.control({ position: 'topright' });
+    toggleBinsBtn.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
+        div.innerHTML = '<button id="toggleBinsBtn">Toggle Bins</button>';
+        return div;
+    };
+    toggleBinsBtn.addTo(map);
+
+    let binsLayer = null;
+    let lastFetchedBounds = null;
+
+    document.getElementById('toggleBinsBtn').addEventListener('click', () => {
+        if (binsLayer && map.hasLayer(binsLayer)) {
+            map.removeLayer(binsLayer);
+            return;
+        }
+
+        const currentBounds = map.getBounds();
+        if (binsLayer && lastFetchedBounds && lastFetchedBounds.contains(currentBounds)) {
+            map.addLayer(binsLayer);
+            return;
+        }
+
+        fetch('/bin-data')
+            .then(response => response.json())
+            .then(data => {
+                if (binsLayer) binsLayer.clearLayers();
+                else binsLayer = L.layerGroup();
+
+                data.forEach(bin => {
+                    if (bin.Y && bin.X) {
+                        const marker = L.circleMarker([bin.Y, bin.X], {
+                            radius: 5,
+                            color: '#1e293b',
+                            fillColor: '#475569',
+                            fillOpacity: 0.75,
+                            weight: 1.5
+                        }).bindPopup(`
+                            <div style="padding: 2px;">
+                                <strong style="color: #475569; font-size: 0.9rem;">Disposal Bin Info</strong><br>
+                                <span style="color: var(--leeds-muted);">Road Address:</span> ${bin.road_name || 'N/A'}<br>
+                                <span style="color: var(--leeds-muted);">Location Type:</span> ${bin.location_type || 'N/A'}<br>
+                                <span style="color: var(--leeds-muted);">Volume Capacity:</span> ${bin.volume || 'N/A'}
+                            </div>
+                        `);
+                        binsLayer.addLayer(marker);
+                    }
+                });
+
+                binsLayer.addTo(map);
+                lastFetchedBounds = map.getBounds();
+            })
+            .catch(err => console.error("Error fetching bins:", err));
+    });
+</script>
+
+<script>
+    /* Static Overlay Component: Simplified Map Legend Panel */
+    const legendControl = L.control({ position: 'bottomright' });
+    legendControl.onAdd = function (map) {
+        const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom map-legend');
+        div.innerHTML = `
+            <h4>Legend</h4>
+            <div class="legend-item">
+                <span class="legend-color-swatch" style="background-color: #3b82f6;"></span>
+                Litter Report
+            </div>
+            <div class="legend-item">
+                <span class="legend-color-swatch" style="background-color: #475569;"></span>
+                Disposal Bin
+            </div>
+        `;
+        return div;
+    };
+    legendControl.addTo(map);
+</script>
+{% endblock %}

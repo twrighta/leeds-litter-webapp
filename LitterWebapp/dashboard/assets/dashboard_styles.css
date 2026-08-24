@@ -1,0 +1,32 @@
+
+/******************************************************************/
+/* Map Page */
+
+.map-filter-map-type {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.map-map {
+    height: 1000px;
+    width: 750px;
+    padding: 5px;
+}
+
+
+.card-hover-effect:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+}
+
+.btn-interactive {
+    transition: all 0.2s ease-in-out;
+}
+
+    .btn-interactive:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 8px rgba(13, 110, 253, 0.15);
+    }

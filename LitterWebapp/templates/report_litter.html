@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Report Litter</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        :root {
+            --leeds-blue: #005587;
+            --leeds-dark-blue: #003b5c;
+            --leeds-yellow: #FFCD00;
+            --light-gray: #f8f9fa;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --smooth-bounce: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden; /* Stops screen creeping */
+        }
+
+        /* 100vh Split Layout Wrapper */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        /* Left Split Map Frame: Now taking up the true full-bleed canvas background */
+        .map-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /*
+           Right Split Form Sidebar Panel:
+           Redesigned as an elegant, structured floating card container.
+           Isolated from viewport walls to allow the map viewport space to wrap around it naturally.
+        */
+        .form-section {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            bottom: 16px;
+            width: 400px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px); /* Premium frosting integration */
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000; /* Stays sharply over map edges */
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 14px;
+            overflow: hidden;
+            /* Entry Animation Sequence */
+            animation: slideInRight 0.5s var(--smooth-bounce) both;
+        }
+
+        /* Fixed Form Header Panel */
+        .form-header {
+            padding: 24px;
+            background-color: transparent;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        #submit-h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            color: var(--leeds-blue);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            transition: color 0.2s ease;
+        }
+
+            #submit-h1:hover {
+                color: var(--leeds-dark-blue);
+            }
+
+        .header-subtext {
+            margin: 6px 0 0 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+        }
+
+        /* Smoothly Scrolling Inner Form Layout Container */
+        .form-body-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+            /* Custom scrollbar adjustments for premium workspace look */
+            .form-body-scroll::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            .form-body-scroll::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .form-body-scroll::-webkit-scrollbar-thumb {
+                background: #cbd5e1;
+                border-radius: 10px;
+            }
+
+        label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-weight: 700;
+            color: #475569;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* Modernized Form Inputs with Consistent Spacing Framework */
+        .litter-form-input {
+            width: 100%;
+            padding: 10px 14px;
+            margin-bottom: 20px; /* Clean, un-crushed item gaps */
+            border: 1px solid #d8e2ef;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-dark);
+            background-color: #fff;
+            transition: all 0.2s var(--smooth-bounce);
+        }
+
+            .litter-form-input:focus {
+                outline: none;
+                border-color: var(--leeds-blue);
+                box-shadow: 0 0 0 4px rgba(0, 85, 135, 0.12);
+                transform: translateY(-1px);
+            }
+
+        /* Custom appearance setup for select dropdown arrow */
+        select.litter-form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 14px;
+            padding-right: 40px;
+        }
+
+        textarea.litter-form-input {
+            resize: none;
+            min-height: 85px;
+        }
+
+        /* Fixed Action Footer containing the submission button */
+        .form-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(248, 250, 252, 0.6);
+        }
+
+        /* Polished Leeds-Branded Primary Submit Button */
+        #submit-litter-btn {
+            width: 100%;
+            background-color: var(--leeds-blue);
+            color: var(--white);
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 85, 135, 0.15);
+            transition: all 0.2s var(--smooth-bounce);
+            display: block;
+            text-align: center;
+        }
+
+            #submit-litter-btn:hover {
+                background-color: var(--leeds-dark-blue);
+                box-shadow: 0 6px 20px rgba(0, 85, 135, 0.25);
+                transform: translateY(-1px);
+            }
+
+            #submit-litter-btn:active {
+                transform: translateY(1px);
+                box-shadow: 0 2px 6px rgba(0, 85, 135, 0.2);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div class="map-section">
+            <div id="map"></div>
+        </div>
+
+        <div class="form-section">
+
+            <div class="form-header">
+                <h1 id="submit-h1">Submit New Observation</h1>
+                <p class="header-subtext">Click anywhere on the Leeds map to automatically populate and lock the geographical coordinates.</p>
+            </div>
+
+            <form method="post" action="/submit-litter" class="d-flex flex-column h-100" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+                <div class="form-body-scroll">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" class="litter-form-input" required>
+                        <option value="Aerosol">Aerosol</option>
+                        <option value="Bottle (Glass)">Bottle (Glass)</option>
+                        <option value="Bottle (Plastic)">Bottle (Plastic)</option>
+                        <option value="Bottle Cap">Bottle Cap</option>
+                        <option value="Broken Ceramic">Broken Ceramic</option>
+                        <option value="Cable Tie">Cable Tie</option>
+                        <option value="Can">Can</option>
+                        <option value="Cardboard">Cardboard</option>
+                        <option value="Chewing Gum">Chewing Gum</option>
+                        <option value="Cigarette Butt">Cigarette Butt</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Construction Debris">Construction Debris</option>
+                        <option value="Cup (Paper)">Cup (Paper)</option>
+                        <option value="Cup (Plastic)">Cup (Plastic)</option>
+                        <option value="Cutlery">Cutlery</option>
+                        <option value="Dog Waste Bag">Dog Waste Bag</option>
+                        <option value="Face Mask">Face Mask</option>
+                        <option value="Fishing Line">Fishing Line</option>
+                        <option value="Flyer">Flyer</option>
+                        <option value="Fly Tipping (Household)">Fly Tipping (Household)</option>
+                        <option value="Fly Tipping (White Goods)">Fly Tipping (White Goods)</option>
+                        <option value="Fly Tipping (Construction)">Fly Tipping (Construction)</option>
+                        <option value="Fly Tipping (Furniture)">Fly Tipping (Furniture)</option>
+                        <option value="Fly Tipping (Mixed/Other)">Fly Tipping (Mixed/Other)</option>
+                        <option value="Foil">Foil</option>
+                        <option value="Food Wrapper">Food Wrapper</option>
+                        <option value="Glass Shard">Glass Shard</option>
+                        <option value="Napkin">Napkin</option>
+                        <option value="Newspaper">Newspaper</option>
+                        <option value="Plastic Bag">Plastic Bag</option>
+                        <option value="Polystyrene Piece">Polystyrene Piece</option>
+                        <option value="Rope">Rope</option>
+                        <option value="Rubber Band">Rubber Band</option>
+                        <option value="Sanitary Product">Sanitary Product</option>
+                        <option value="Straw">Straw</option>
+                        <option value="Takeaway Container (Foam)">Takeaway Container (Foam)</option>
+                        <option value="Takeaway Container (Plastic)">Takeaway Container (Plastic)</option>
+                        <option value="Tyre">Tyre</option>
+                        <option value="Vape">Vape</option>
+                        <option value="Wet Wipe">Wet Wipe</option>
+                    </select>
+
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" min="1" step="1" name="quantity" class="litter-form-input" required>
+
+                    <label for="y">Latitude</label>
+                    <input type="text" id="y" name="latitude" class="litter-form-input" required readonly style="background-color: var(--light-gray); cursor: not-allowed; border-style: dashed;">
+
+                    <label for="x">Longitude</label>
+                    <input type="text" id="x" name="longitude" class="litter-form-input" required readonly style="background-color: var(--light-gray); cursor: not-allowed; border-style: dashed;">
+
+                    <label for="description">Description (Optional)</label>
+                    <textarea id="description" name="description" rows="3" class="litter-form-input" placeholder="Provide additional contextual clues regarding the litter location..."></textarea>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" id="submit-litter-btn">Submit Litter Observation</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        var map = L.map('map').setView([53.81476241091867, -1.5617756573436887], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var marker;
+
+        map.on('click', function (e) {
+            var lat = e.latlng.lat;
+            var lng = e.latlng.lng;
+
+            document.getElementById('y').value = lat.toFixed(6);
+            document.getElementById('x').value = lng.toFixed(6);
+
+            if (marker) {
+                marker.setLatLng(e.latlng);
+            } else {
+                marker = L.marker(e.latlng).addTo(map);
+            }
+        });
+    </script>
+</body>
+</html>

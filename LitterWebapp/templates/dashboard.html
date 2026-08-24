@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Leeds Litter Dashboard</title>
+
+    <style>
+        :root {
+            --leeds-blue: #005587;
+            --leeds-yellow: #FFCD00;
+            --light-gray: #f4f4f9;
+            --white: #ffffff;
+            --leeds-dark: #1e293b;
+            --smooth-bounce: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Entry Animation Sequence */
+        @keyframes dashPageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 24px; /* Gives charts breathing room away from the viewport edges */
+            background-color: var(--light-gray);
+            color: #333;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /*
+           Targets the core Dash layout container.
+           This smoothly introduces Plotly charts, graphs, and control grids
+           as they populate on screen, eliminating harsh layout snaps.
+        */
+        #dash-app {
+            opacity: 0;
+            animation: dashPageFadeIn 0.6s var(--smooth-bounce) 0.1s both;
+            will-change: transform, opacity;
+        }
+
+        /* Optional Premium Polish: Style standard Dash loading indicators to match Leeds branding */
+        ._dash-loading {
+            margin: 150px auto;
+            text-align: center;
+            font-weight: 600;
+            color: var(--leeds-blue) !important;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dashboard content dynamically goes here -->
+    <div id="dash-app">
+
+    </div>
+</body>
+</html>

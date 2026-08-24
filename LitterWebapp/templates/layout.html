@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Leeds Litter Tracker{% endblock %}</title>
+
+    <style>
+        :root {
+            --leeds-blue: #005587;
+            --leeds-yellow: #FFCD00;
+            --light-gray: #f4f4f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: #333;
+        }
+
+        /* Banner styling */
+        header {
+            background-color: var(--leeds-blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+        /* Navigation Buttons */
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-button {
+            background-color: transparent;
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 2px solid var(--white);
+            border-radius: 4px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .nav-button:hover {
+                background-color: var(--leeds-yellow);
+                color: var(--leeds-blue);
+                border-color: var(--leeds-yellow);
+            }
+
+        /* Main content area */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-height: 70vh;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <h1>Leeds Litter Project</h1>
+        <nav>
+            <a href="/" class="nav-button">Home</a>
+            <a href="/report-litter" class="nav-button">Report Litter</a>
+            <a href="/dash" class="nav-button">Dashboard</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        &copy; 2026 Leeds Litter Project | Keeping Leeds Tidy
+    </footer>
+
+</body>
+</html>

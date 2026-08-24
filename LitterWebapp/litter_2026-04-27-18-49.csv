@@ -1,0 +1,212 @@
+id,category,category_name,X,Y,report_date,quantity,description,litter_type,longevity,toxicity,sources
+1,Can,Can,-1.56758296,53.8116815,2025-09-16,1,near park entrance,Metal,Long,3,Domestic/Retail
+2,Vape,Vape,-1.56033265,53.81336375,2025-12-28,1,scattered items by roadside,Plastic,Very Long,5,Domestic
+3,Foil,Foil,-1.56013578,53.81801347,2025-11-21,5,next to bus stop,Metal,Long,2,Domestic/Retail
+4,Foil,Foil,-1.56771115,53.80851305,2025-03-21,1,under a bench,Metal,Long,2,Domestic/Retail
+5,Vape,Vape,-1.5671472,53.81974333,2025-06-22,1,by a tree base,Plastic,Very Long,5,Domestic
+6,Can,Can,-1.55803574,53.81133285,2025-10-08,1,scattered items by roadside,Metal,Long,3,Domestic/Retail
+7,Cardboard,Cardboard,-1.56665112,53.82164103,2025-05-25,2,loose litter near pavement,Organic,Medium,1,Retail/Industry
+8,Can,Can,-1.57562474,53.81275118,2025-01-05,1,near park entrance,Metal,Long,3,Domestic/Retail
+9,Foil,Foil,-1.57769967,53.80790408,2025-01-28,1,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+10,Cardboard,Cardboard,-1.57325175,53.80908877,2025-10-27,1,loose litter near pavement,Organic,Medium,1,Retail/Industry
+11,Can,Can,-1.572909,53.81213721,2025-09-13,3,near park entrance,Metal,Long,3,Domestic/Retail
+12,Vape,Vape,-1.55979891,53.81687653,2025-03-12,1,on grass verge,Plastic,Very Long,5,Domestic
+13,Can,Can,-1.55836995,53.82433499,2025-11-13,1,on grass verge,Metal,Long,3,Domestic/Retail
+14,Cardboard,Cardboard,-1.56583002,53.82624968,2025-06-02,2,overflowing bin spill,Organic,Medium,1,Retail/Industry
+15,Can,Can,-1.56194319,53.80794631,2025-04-29,4,next to bus stop,Metal,Long,3,Domestic/Retail
+16,Vape,Vape,-1.56222154,53.81471608,2025-09-21,1,on grass verge,Plastic,Very Long,5,Domestic
+17,Cardboard,Cardboard,-1.57061484,53.81130501,2025-08-26,1,in a plastic bag flytipped in hedge,Organic,Medium,1,Retail/Industry
+18,Can,Can,-1.56621654,53.82019213,2025-04-25,1,on grass verge,Metal,Long,3,Domestic/Retail
+19,Cardboard,Cardboard,-1.55881603,53.81638204,2025-02-16,1,loose litter near pavement,Organic,Medium,1,Retail/Industry
+20,Cardboard,Cardboard,-1.56955409,53.81958064,2025-05-29,1,by a tree base,Organic,Medium,1,Retail/Industry
+21,Foil,Foil,-1.55804254,53.80942656,2025-05-23,1,on grass verge,Metal,Long,2,Domestic/Retail
+22,Cardboard,Cardboard,-1.57644182,53.82323694,2025-05-07,1,under a bench,Organic,Medium,1,Retail/Industry
+23,Can,Can,-1.57386873,53.81868738,2025-09-20,3,on grass verge,Metal,Long,3,Domestic/Retail
+24,Vape,Vape,-1.55803464,53.82462819,2025-02-09,2,scattered items by roadside,Plastic,Very Long,5,Domestic
+25,Can,Can,-1.56619229,53.81113446,2025-07-11,5,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+26,Cardboard,Cardboard,-1.57671729,53.81790569,2025-11-05,1,near park entrance,Organic,Medium,1,Retail/Industry
+27,Can,Can,-1.56682313,53.81443757,2025-11-18,1,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+28,Can,Can,-1.57175475,53.81548381,2025-08-04,1,next to bus stop,Metal,Long,3,Domestic/Retail
+29,Cardboard,Cardboard,-1.57070069,53.80715144,2025-07-02,1,loose litter near pavement,Organic,Medium,1,Retail/Industry
+30,Cardboard,Cardboard,-1.57362895,53.81335565,2025-05-04,1,next to bus stop,Organic,Medium,1,Retail/Industry
+31,Foil,Foil,-1.56374371,53.8115915,2025-01-06,1,scattered items by roadside,Metal,Long,2,Domestic/Retail
+32,Can,Can,-1.57038444,53.81072052,2025-02-12,2,scattered items by roadside,Metal,Long,3,Domestic/Retail
+33,Can,Can,-1.57576543,53.81782577,2025-06-01,4,by a tree base,Metal,Long,3,Domestic/Retail
+34,Can,Can,-1.56907782,53.82491289,2025-10-12,1,on grass verge,Metal,Long,3,Domestic/Retail
+35,Cardboard,Cardboard,-1.56274641,53.82406928,2025-10-01,1,next to bus stop,Organic,Medium,1,Retail/Industry
+36,Can,Can,-1.56972726,53.81038795,2025-10-02,1,dumped behind bushes,Metal,Long,3,Domestic/Retail
+37,Can,Can,-1.56245508,53.81285219,2025-03-14,1,on grass verge,Metal,Long,3,Domestic/Retail
+38,Vape,Vape,-1.5773726,53.82439135,2025-06-08,1,loose litter near pavement,Plastic,Very Long,5,Domestic
+39,Can,Can,-1.56299552,53.81023889,2025-04-21,1,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+40,Foil,Foil,-1.56318817,53.81513369,2025-10-05,3,on grass verge,Metal,Long,2,Domestic/Retail
+41,Foil,Foil,-1.57509779,53.81538839,2025-07-29,1,scattered items by roadside,Metal,Long,2,Domestic/Retail
+42,Foil,Foil,-1.56114791,53.8166721,2025-01-01,3,dumped behind bushes,Metal,Long,2,Domestic/Retail
+43,Can,Can,-1.56335679,53.81818022,2025-07-18,2,loose litter near pavement,Metal,Long,3,Domestic/Retail
+44,Cardboard,Cardboard,-1.56871281,53.82460276,2025-05-01,2,under a bench,Organic,Medium,1,Retail/Industry
+45,Can,Can,-1.56332962,53.81344589,2025-08-06,1,scattered items by roadside,Metal,Long,3,Domestic/Retail
+46,Foil,Foil,-1.56099876,53.80670342,2025-05-20,2,overflowing bin spill,Metal,Long,2,Domestic/Retail
+47,Cardboard,Cardboard,-1.57214837,53.80677981,2025-01-24,1,by a tree base,Organic,Medium,1,Retail/Industry
+48,Cardboard,Cardboard,-1.56253202,53.82341051,2025-10-01,1,next to bus stop,Organic,Medium,1,Retail/Industry
+49,Can,Can,-1.55939389,53.81806748,2025-09-19,1,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+50,Cardboard,Cardboard,-1.55814813,53.80913877,2025-09-17,1,on grass verge,Organic,Medium,1,Retail/Industry
+51,Can,Can,-1.56758296,53.8116815,2025-09-16,1,near park entrance,Metal,Long,3,Domestic/Retail
+52,Foil,Foil,-1.57008088,53.81698994,2025-08-03,1,loose litter near pavement,Metal,Long,2,Domestic/Retail
+53,Vape,Vape,-1.56822153,53.81707533,2025-11-21,4,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+54,Vape,Vape,-1.56886252,53.81384819,2025-06-13,2,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+55,Can,Can,-1.56581464,53.81465176,2025-11-20,2,under a bench,Metal,Long,3,Domestic/Retail
+56,Cardboard,Cardboard,-1.56818266,53.81655614,2025-10-15,3,by a tree base,Organic,Medium,1,Retail/Industry
+57,Foil,Foil,-1.56976064,53.8173612,2025-02-28,2,next to bus stop,Metal,Long,2,Domestic/Retail
+58,Cardboard,Cardboard,-1.56887212,53.81760039,2025-03-22,2,loose litter near pavement,Organic,Medium,1,Retail/Industry
+59,Cardboard,Cardboard,-1.56950014,53.81754187,2025-01-06,1,on grass verge,Organic,Medium,1,Retail/Industry
+60,Vape,Vape,-1.56482241,53.81399886,2025-12-12,3,next to bus stop,Plastic,Very Long,5,Domestic
+61,Vape,Vape,-1.56931371,53.8169232,2025-11-13,4,loose litter near pavement,Plastic,Very Long,5,Domestic
+62,Vape,Vape,-1.56608189,53.81868584,2025-03-14,1,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+63,Foil,Foil,-1.57066335,53.81392514,2025-05-13,3,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+64,Vape,Vape,-1.56858365,53.81835257,2025-08-15,1,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+65,Foil,Foil,-1.56513003,53.81416962,2025-09-05,1,under a bench,Metal,Long,2,Domestic/Retail
+66,Foil,Foil,-1.5660966,53.81461829,2025-09-20,2,on grass verge,Metal,Long,2,Domestic/Retail
+67,Vape,Vape,-1.56857048,53.81612181,2025-09-16,1,overflowing bin spill,Plastic,Very Long,5,Domestic
+68,Foil,Foil,-1.56650542,53.81755646,2025-08-24,3,near park entrance,Metal,Long,2,Domestic/Retail
+69,Foil,Foil,-1.56629145,53.81595774,2025-02-23,1,near park entrance,Metal,Long,2,Domestic/Retail
+70,Vape,Vape,-1.56538553,53.81644037,2025-03-19,1,near park entrance,Plastic,Very Long,5,Domestic
+71,Can,Can,-1.56805057,53.81637345,2025-02-12,1,near park entrance,Metal,Long,3,Domestic/Retail
+72,Cardboard,Cardboard,-1.5653448,53.81498078,2025-10-23,1,dumped behind bushes,Organic,Medium,1,Retail/Industry
+73,Can,Can,-1.56499918,53.817157,2025-04-04,5,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+74,Vape,Vape,-1.56973349,53.81925546,2025-10-25,1,dumped behind bushes,Plastic,Very Long,5,Domestic
+75,Foil,Foil,-1.57054059,53.81787022,2025-07-30,1,dumped behind bushes,Metal,Long,2,Domestic/Retail
+76,Foil,Foil,-1.56932576,53.81570219,2025-07-17,1,near park entrance,Metal,Long,2,Domestic/Retail
+77,Cardboard,Cardboard,-1.56694444,53.8179806,2025-02-07,1,scattered items by roadside,Organic,Medium,1,Retail/Industry
+78,Cardboard,Cardboard,-1.56711076,53.81782821,2025-12-21,4,scattered items by roadside,Organic,Medium,1,Retail/Industry
+79,Vape,Vape,-1.57059765,53.81368742,2025-03-02,1,near park entrance,Plastic,Very Long,5,Domestic
+80,Vape,Vape,-1.56834925,53.81818917,2025-04-25,2,overflowing bin spill,Plastic,Very Long,5,Domestic
+81,Vape,Vape,-1.56509378,53.81644446,2025-03-19,1,by a tree base,Plastic,Very Long,5,Domestic
+82,Cardboard,Cardboard,-1.56628377,53.81367378,2025-08-27,5,loose litter near pavement,Organic,Medium,1,Retail/Industry
+83,Can,Can,-1.5679011,53.81654967,2025-04-25,1,scattered items by roadside,Metal,Long,3,Domestic/Retail
+84,Cardboard,Cardboard,-1.5690686,53.81894159,2025-11-10,1,on grass verge,Organic,Medium,1,Retail/Industry
+85,Can,Can,-1.56703215,53.81549375,2025-10-07,1,loose litter near pavement,Metal,Long,3,Domestic/Retail
+86,Vape,Vape,-1.56662523,53.81651486,2025-06-19,1,overflowing bin spill,Plastic,Very Long,5,Domestic
+87,Foil,Foil,-1.56979884,53.81586136,2025-08-22,3,dumped behind bushes,Metal,Long,2,Domestic/Retail
+88,Cardboard,Cardboard,-1.5655807,53.81867309,2025-04-01,1,scattered items by roadside,Organic,Medium,1,Retail/Industry
+89,Foil,Foil,-1.5705891,53.81793475,2025-10-03,1,loose litter near pavement,Metal,Long,2,Domestic/Retail
+90,Foil,Foil,-1.56502358,53.81741744,2025-06-07,2,dumped behind bushes,Metal,Long,2,Domestic/Retail
+91,Vape,Vape,-1.56695006,53.81528576,2025-09-23,1,loose litter near pavement,Plastic,Very Long,5,Domestic
+92,Foil,Foil,-1.56484133,53.81934612,2025-04-08,2,scattered items by roadside,Metal,Long,2,Domestic/Retail
+93,Foil,Foil,-1.56693646,53.81478553,2025-11-01,1,scattered items by roadside,Metal,Long,2,Domestic/Retail
+94,Cardboard,Cardboard,-1.56553783,53.81474149,2025-07-13,1,scattered items by roadside,Organic,Medium,1,Retail/Industry
+95,Vape,Vape,-1.5648487,53.81829225,2025-07-10,3,next to bus stop,Plastic,Very Long,5,Domestic
+96,Foil,Foil,-1.57002559,53.8166196,2025-10-24,1,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+97,Foil,Foil,-1.56836528,53.81367877,2025-07-31,1,loose litter near pavement,Metal,Long,2,Domestic/Retail
+98,Can,Can,-1.57001852,53.8151777,2025-11-12,1,on grass verge,Metal,Long,3,Domestic/Retail
+99,Foil,Foil,-1.5675021,53.81713939,2025-03-05,2,scattered items by roadside,Metal,Long,2,Domestic/Retail
+100,Vape,Vape,-1.56688803,53.81478478,2025-06-19,1,next to bus stop,Plastic,Very Long,5,Domestic
+101,Foil,Foil,-1.56768943,53.81632482,2025-01-02,1,loose litter near pavement,Metal,Long,2,Domestic/Retail
+102,Vape,Vape,-1.56558523,53.81656438,2025-12-15,1,next to bus stop,Plastic,Very Long,5,Domestic
+103,Cardboard,Cardboard,-1.56648157,53.81409652,2025-03-24,1,overflowing bin spill,Organic,Medium,1,Retail/Industry
+104,Can,Can,-1.56506293,53.81543691,2025-04-28,1,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+105,Vape,Vape,-1.56947176,53.8142737,2025-12-31,3,on grass verge,Plastic,Very Long,5,Domestic
+106,Foil,Foil,-1.56953748,53.81748637,2025-05-04,2,near park entrance,Metal,Long,2,Domestic/Retail
+107,Can,Can,-1.56534932,53.81797129,2025-09-29,2,overflowing bin spill,Metal,Long,3,Domestic/Retail
+108,Foil,Foil,-1.56485419,53.81837148,2025-01-05,1,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+109,Can,Can,-1.56506837,53.81466744,2025-11-13,2,overflowing bin spill,Metal,Long,3,Domestic/Retail
+110,Cardboard,Cardboard,-1.56484512,53.81885728,2025-01-28,1,dumped behind bushes,Organic,Medium,1,Retail/Industry
+111,Can,Can,-1.5653501,53.81379849,2025-02-09,1,by a tree base,Metal,Long,3,Domestic/Retail
+112,Cardboard,Cardboard,-1.56529306,53.81644041,2025-09-09,1,in a plastic bag flytipped in hedge,Organic,Medium,1,Retail/Industry
+113,Foil,Foil,-1.56496817,53.81572241,2025-07-15,2,near park entrance,Metal,Long,2,Domestic/Retail
+114,Can,Can,-1.56710776,53.81844432,2025-01-10,1,near park entrance,Metal,Long,3,Domestic/Retail
+115,Cardboard,Cardboard,-1.56714055,53.81353127,2025-12-26,1,next to bus stop,Organic,Medium,1,Retail/Industry
+116,Vape,Vape,-1.56688126,53.81873106,2025-05-24,1,scattered items by roadside,Plastic,Very Long,5,Domestic
+117,Foil,Foil,-1.56658697,53.81914524,2025-05-11,2,dumped behind bushes,Metal,Long,2,Domestic/Retail
+118,Can,Can,-1.56693525,53.81401376,2025-08-30,1,overflowing bin spill,Metal,Long,3,Domestic/Retail
+119,Foil,Foil,-1.56903496,53.81699221,2025-09-13,3,next to bus stop,Metal,Long,2,Domestic/Retail
+120,Can,Can,-1.5698526,53.81627149,2025-06-22,1,dumped behind bushes,Metal,Long,3,Domestic/Retail
+121,Cardboard,Cardboard,-1.56496826,53.81845199,2025-09-13,1,under a bench,Organic,Medium,1,Retail/Industry
+122,Can,Can,-1.57063065,53.81600221,2025-02-28,1,overflowing bin spill,Metal,Long,3,Domestic/Retail
+123,Foil,Foil,-1.57013646,53.81814975,2025-01-19,4,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+124,Can,Can,-1.57003179,53.81875429,2025-05-20,5,next to bus stop,Metal,Long,3,Domestic/Retail
+125,Foil,Foil,-1.56995145,53.81917176,2025-01-20,1,by a tree base,Metal,Long,2,Domestic/Retail
+126,Cardboard,Cardboard,-1.56616933,53.81530862,2025-08-04,1,dumped behind bushes,Organic,Medium,1,Retail/Industry
+127,Cardboard,Cardboard,-1.56511628,53.81819447,2025-07-03,2,overflowing bin spill,Organic,Medium,1,Retail/Industry
+128,Cardboard,Cardboard,-1.56491109,53.814054,2025-03-30,2,dumped behind bushes,Organic,Medium,1,Retail/Industry
+129,Cardboard,Cardboard,-1.56984731,53.81640947,2025-04-25,1,on grass verge,Organic,Medium,1,Retail/Industry
+130,Vape,Vape,-1.56772828,53.81367392,2025-09-15,1,overflowing bin spill,Plastic,Very Long,5,Domestic
+131,Can,Can,-1.56749225,53.81850434,2025-07-30,3,near park entrance,Metal,Long,3,Domestic/Retail
+132,Can,Can,-1.56527862,53.81773167,2025-02-02,1,near park entrance,Metal,Long,3,Domestic/Retail
+133,Cardboard,Cardboard,-1.56776652,53.81858958,2025-05-10,3,on grass verge,Organic,Medium,1,Retail/Industry
+134,Foil,Foil,-1.56821964,53.81512521,2025-06-20,2,under a bench,Metal,Long,2,Domestic/Retail
+135,Foil,Foil,-1.57056043,53.81844099,2025-06-20,2,on grass verge,Metal,Long,2,Domestic/Retail
+136,Can,Can,-1.56703467,53.81384899,2025-07-26,1,in a plastic bag flytipped in hedge,Metal,Long,3,Domestic/Retail
+137,Foil,Foil,-1.57067705,53.81418689,2025-01-04,2,next to bus stop,Metal,Long,2,Domestic/Retail
+138,Cardboard,Cardboard,-1.56934459,53.81872697,2025-05-19,1,under a bench,Organic,Medium,1,Retail/Industry
+139,Foil,Foil,-1.56958435,53.81513272,2025-12-16,1,on grass verge,Metal,Long,2,Domestic/Retail
+140,Foil,Foil,-1.56797901,53.81622529,2025-02-02,1,near park entrance,Metal,Long,2,Domestic/Retail
+141,Cardboard,Cardboard,-1.56488545,53.81888459,2025-05-17,2,next to bus stop,Organic,Medium,1,Retail/Industry
+142,Vape,Vape,-1.56798846,53.81599263,2025-04-16,1,by a tree base,Plastic,Very Long,5,Domestic
+143,Foil,Foil,-1.56895448,53.81607717,2025-01-13,3,by a tree base,Metal,Long,2,Domestic/Retail
+144,Foil,Foil,-1.56688638,53.81811031,2025-09-01,1,loose litter near pavement,Metal,Long,2,Domestic/Retail
+145,Foil,Foil,-1.56900192,53.81360967,2025-04-20,1,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+146,Can,Can,-1.56965154,53.81566556,2025-11-23,1,under a bench,Metal,Long,3,Domestic/Retail
+147,Can,Can,-1.56991971,53.81571097,2025-09-28,1,under a bench,Metal,Long,3,Domestic/Retail
+148,Vape,Vape,-1.56698429,53.81932603,2025-05-16,3,next to bus stop,Plastic,Very Long,5,Domestic
+149,Can,Can,-1.56896665,53.81447061,2025-07-09,2,overflowing bin spill,Metal,Long,3,Domestic/Retail
+150,Cardboard,Cardboard,-1.56819391,53.8156815,2025-04-22,1,next to bus stop,Organic,Medium,1,Retail/Industry
+151,Foil,Foil,-1.56874289,53.81651185,2025-08-27,1,in a plastic bag flytipped in hedge,Metal,Long,2,Domestic/Retail
+152,Can,Can,-1.56609833,53.81648392,2025-02-12,5,loose litter near pavement,Metal,Long,3,Domestic/Retail
+153,Foil,Foil,-1.56839595,53.81854998,2025-04-21,1,overflowing bin spill,Metal,Long,2,Domestic/Retail
+154,Cardboard,Cardboard,-1.56604485,53.81793889,2025-11-02,1,next to bus stop,Organic,Medium,1,Retail/Industry
+155,Foil,Foil,-1.56878235,53.81650276,2025-05-23,1,near park entrance,Metal,Long,2,Domestic/Retail
+156,Cardboard,Cardboard,-1.57003621,53.81449614,2025-05-11,1,scattered items by roadside,Organic,Medium,1,Retail/Industry
+157,Cardboard,Cardboard,-1.56746308,53.81560866,2025-09-24,2,overflowing bin spill,Organic,Medium,1,Retail/Industry
+158,Cardboard,Cardboard,-1.56929601,53.81461982,2025-01-10,1,under a bench,Organic,Medium,1,Retail/Industry
+159,Can,Can,-1.56990244,53.81365228,2025-03-17,5,loose litter near pavement,Metal,Long,3,Domestic/Retail
+160,Foil,Foil,-1.56470009,53.81614565,2025-07-30,1,scattered items by roadside,Metal,Long,2,Domestic/Retail
+161,Can,Can,-1.56608415,53.81723077,2025-12-28,1,scattered items by roadside,Metal,Long,3,Domestic/Retail
+162,Vape,Vape,-1.56836217,53.81842307,2025-06-19,2,on grass verge,Plastic,Very Long,5,Domestic
+163,Vape,Vape,-1.56921011,53.81672936,2025-11-15,2,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+164,Foil,Foil,-1.57015885,53.81838939,2025-10-28,1,next to bus stop,Metal,Long,2,Domestic/Retail
+165,Vape,Vape,-1.56944745,53.81406853,2025-06-07,2,overflowing bin spill,Plastic,Very Long,5,Domestic
+166,Vape,Vape,-1.56767664,53.81543889,2025-07-18,2,under a bench,Plastic,Very Long,5,Domestic
+167,Cardboard,Cardboard,-1.56539235,53.81922642,2025-02-12,1,next to bus stop,Organic,Medium,1,Retail/Industry
+168,Foil,Foil,-1.56480303,53.81868277,2025-12-29,1,by a tree base,Metal,Long,2,Domestic/Retail
+169,Vape,Vape,-1.56643624,53.81714511,2025-11-13,1,on grass verge,Plastic,Very Long,5,Domestic
+170,Cardboard,Cardboard,-1.56532688,53.81439463,2025-01-30,1,under a bench,Organic,Medium,1,Retail/Industry
+171,Cardboard,Cardboard,-1.56832311,53.8166657,2025-02-21,4,scattered items by roadside,Organic,Medium,1,Retail/Industry
+172,Cardboard,Cardboard,-1.56513318,53.81740933,2025-03-08,1,near park entrance,Organic,Medium,1,Retail/Industry
+173,Vape,Vape,-1.56697783,53.81601939,2025-04-25,1,in a plastic bag flytipped in hedge,Plastic,Very Long,5,Domestic
+174,Foil,Foil,-1.56851405,53.81750468,2025-10-26,1,on grass verge,Metal,Long,2,Domestic/Retail
+175,Cardboard,Cardboard,-1.56801511,53.81917163,2025-02-20,3,dumped behind bushes,Organic,Medium,1,Retail/Industry
+176,Foil,Foil,-1.57065653,53.81618237,2025-09-23,1,overflowing bin spill,Metal,Long,2,Domestic/Retail
+177,Cardboard,Cardboard,-1.56739093,53.81543807,2025-08-24,1,in a plastic bag flytipped in hedge,Organic,Medium,1,Retail/Industry
+178,Can,Can,-1.56480946,53.81630746,2025-10-07,1,dumped behind bushes,Metal,Long,3,Domestic/Retail
+179,Cardboard,Cardboard,-1.5704156,53.81847452,2025-04-10,1,overflowing bin spill,Organic,Medium,1,Retail/Industry
+180,Can,Can,-1.56976383,53.8147678,2025-02-12,4,loose litter near pavement,Metal,Long,3,Domestic/Retail
+181,Foil,Foil,-1.56726359,53.8177615,2025-05-16,4,on grass verge,Metal,Long,2,Domestic/Retail
+182,Can,Can,-1.56493437,53.81441181,2025-07-21,2,overflowing bin spill,Metal,Long,3,Domestic/Retail
+183,Foil,Foil,-1.56935125,53.81537977,2025-08-14,1,scattered items by roadside,Metal,Long,2,Domestic/Retail
+184,Foil,Foil,-1.56548463,53.81605286,2025-05-17,1,next to bus stop,Metal,Long,2,Domestic/Retail
+185,Cardboard,Cardboard,-1.56934873,53.81516984,2025-04-29,4,by a tree base,Organic,Medium,1,Retail/Industry
+186,Cardboard,Cardboard,-1.56475792,53.81942661,2025-08-28,2,on grass verge,Organic,Medium,1,Retail/Industry
+187,Can,Can,-1.56776482,53.81737758,2025-01-15,5,next to bus stop,Metal,Long,3,Domestic/Retail
+188,Can,Can,-1.56525058,53.81508444,2025-12-28,2,loose litter near pavement,Metal,Long,3,Domestic/Retail
+189,Vape,Vape,-1.56911672,53.81661754,2025-10-13,3,on grass verge,Plastic,Very Long,5,Domestic
+190,Can,Can,-1.56979536,53.8157803,2025-10-25,2,near park entrance,Metal,Long,3,Domestic/Retail
+191,Vape,Vape,-1.56583223,53.81565604,2025-05-02,1,on grass verge,Plastic,Very Long,5,Domestic
+192,Cardboard,Cardboard,-1.56881215,53.81692297,2025-09-15,1,under a bench,Organic,Medium,1,Retail/Industry
+193,Cardboard,Cardboard,-1.56545727,53.81798015,2025-10-20,2,in a plastic bag flytipped in hedge,Organic,Medium,1,Retail/Industry
+194,Cardboard,Cardboard,-1.56831523,53.81822004,2025-11-18,1,scattered items by roadside,Organic,Medium,1,Retail/Industry
+195,Can,Can,-1.57009985,53.81522741,2025-05-11,4,loose litter near pavement,Metal,Long,3,Domestic/Retail
+196,Vape,Vape,-1.56944922,53.81937831,2025-10-11,1,next to bus stop,Plastic,Very Long,5,Domestic
+197,Vape,Vape,-1.56893503,53.81635058,2025-12-10,1,next to bus stop,Plastic,Very Long,5,Domestic
+198,Vape,Vape,-1.56756481,53.81632664,2025-04-03,1,overflowing bin spill,Plastic,Very Long,5,Domestic
+199,Foil,Foil,-1.56491566,53.8138246,2025-08-27,1,overflowing bin spill,Metal,Long,2,Domestic/Retail
+200,Foil,Foil,-1.56913399,53.81805859,2025-06-04,1,next to bus stop,Metal,Long,2,Domestic/Retail
+201,Cardboard,Cardboard,-1.57024308,53.81509829,2025-09-08,1,loose litter near pavement,Organic,Medium,1,Retail/Industry
+202,Aerosol,Aerosol,-1.623402,53.811079,2026-04-13 18:32:49,5,4gd,Metal,Very Long,4,Domestic
+203,Straw,Straw,-1.554732,53.799982,2026-04-13 18:43:01,1,,Plastic,Very Long,4,Retail
+204,Aerosol,Aerosol,-1.664257,53.803173,2026-04-13 18:48:41,3,hg,Metal,Very Long,4,Domestic
+205,Aerosol,Aerosol,-1.634731,53.808647,2026-04-13 18:49:24,1,h,Metal,Very Long,4,Domestic
+206,Aerosol,Aerosol,-1.574564,53.818585,2026-04-13 18:50:44,1,f,Metal,Very Long,4,Domestic
+207,Can,Can,-1.552505,53.798712,2026-04-13 19:15:19,3,grwg,Metal,Long,3,Domestic/Retail
+208,Aerosol,Aerosol,-1.544094,53.801246,2026-04-13 19:17:08,3,gesgsrh,Metal,Very Long,4,Domestic
+209,Aerosol,Aerosol,-1.623058,53.801348,2026-04-17 18:52:40,2,It stunksss,Metal,Very Long,4,Domestic
+210,Face Mask,Face Mask,-1.491394,53.779533,2026-04-19 12:38:49,54,A pile of face masks - WE ARE THE VIRUS,Fabric,Long,3,Domestic
+211,Dog Waste Bag,Dog Waste Bag,-1.594198,53.80843,2026-04-20 18:21:15,2,big poo,Plastic,Very Long,4,Domestic
